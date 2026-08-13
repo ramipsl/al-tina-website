@@ -77,6 +77,14 @@ export function Confidentiality() {
             >
               {confidentiality.closingNote}
             </p>
+
+            <p
+              data-reveal=""
+              style={delay(640)}
+              className="mt-4 max-w-[62ch] text-xs leading-relaxed text-sage/75"
+            >
+              {confidentiality.closingNoteSecondary}
+            </p>
           </div>
 
           <div

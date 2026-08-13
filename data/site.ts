@@ -16,7 +16,7 @@
 
 export const business = {
   name: "Al-Tina",
-  parent: "A Division of Tina Alliance Ltd.",
+  parent: "A service brand of Tina Alliance Ltd.",
   legalName: "Tina Alliance Ltd.",
   tagline: "Alberta healthcare operations advisory",
 
@@ -25,10 +25,9 @@ export const business = {
     href: "tel:+15879669624",
   },
 
-  /** Not yet confirmed. While `href` is null, every render site shows clean, non-clickable text instead. */
   email: {
-    display: null as string | null,
-    href: null as string | null,
+    display: "contact@al-tina.ca",
+    href: "mailto:contact@al-tina.ca",
   },
 
   /** While `href` is null, LinkedIn renders as plain text — never a dead link. */
@@ -88,14 +87,22 @@ export const siteUrl = domainIsPlaceholder
   ? "https://al-tina.example"
   : `https://${business.domain}`;
 
+/**
+ * DRAFT — client-review credentials, 2026-08-13. Sam's title, board
+ * certifications and licensure status are supplied as this revision's
+ * working draft and are explicitly NOT yet confirmed for accuracy.
+ * `standing`, `credentials` and `role` are the fields to correct once the
+ * client reviews this pass — everything else in this object was already
+ * confirmed in an earlier round.
+ */
 export const founder = {
-  name: 'Usama "Sam" Algamli',
+  name: "Usama (Sam) Algamli",
   shortName: "Sam",
-  role: "Founder and Principal Consultant",
-  /** Confirmed: Sam is a practising pharmacist based in Calgary. */
-  standing: "Practising pharmacist, Calgary",
-  /** Shown as a detail row only once confirmed — otherwise omitted, not blanked. */
-  credentials: null as string | null,
+  role: "Founder & Principal Consultant",
+  /** DRAFT — licensure status/jurisdiction as supplied, unconfirmed. */
+  standing: "Provisional Pharmacist, Alberta",
+  /** DRAFT — board certifications as supplied, unconfirmed. */
+  credentials: "BCPP, BCOP" as string | null,
   registration: null as string | null,
   /** Optional extra biography paragraph. Omitted from the page while null. */
   biographyNote: null as string | null,
@@ -107,7 +114,8 @@ export const founder = {
 
 export const navigation = [
   { label: "Services", href: "#services" },
-  { label: "Approach", href: "#approach" },
+  { label: "Audit Readiness", href: "#audit-readiness" },
+  { label: "What to Expect", href: "#approach" },
   { label: "Founder", href: "#founder" },
   { label: "Who We Serve", href: "#who-we-serve" },
   { label: "Contact", href: "#contact" },
@@ -118,74 +126,12 @@ export const navigation = [
  * ---------------------------------------------------------------------- */
 
 export const hero = {
-  label: "Alberta healthcare operations advisory",
-  headline: "Stronger systems for healthcare practices that are ready to grow.",
-  body: "Al-Tina helps healthcare business owners — pharmacies, physicians, and clinics alike — bring structure to daily operations, reduce avoidable friction, and build workflows that support confident, sustainable growth.",
+  label: "Calgary, Alberta · Healthcare Operations Consulting",
+  headline: "Better Systems for Pharmacies and Clinics",
+  body: "Al-Tina helps Alberta community pharmacies and physician clinics improve workflow, organize documentation, strengthen clinical-service processes, and prepare records for audits and reviews.",
+  primaryCta: { label: "Contact Al-Tina", href: "#contact" },
+  secondaryCta: { label: "Explore Services", href: "#services" },
   credibility: ["Founder-led", "Alberta-based", "Confidential by design"],
-} as const;
-
-/* -------------------------------------------------------------------------
- * Introduction
- * ---------------------------------------------------------------------- */
-
-export const introduction = {
-  label: "Introduction",
-  headline: "Built around how your practice already runs — not a template.",
-  principle: {
-    title: "Not a generic template",
-    body: "Al-Tina works alongside your practice rather than applying a standard system on top of it. The way your team already works is the starting point, not an obstacle.",
-  },
-  points: [
-    {
-      title: "Understand the current workflow",
-      body: "Every engagement starts with how the organization actually runs today.",
-    },
-    {
-      title: "Identify where friction shows up",
-      body: "We pinpoint where things slow down and what the owner is working toward.",
-    },
-    {
-      title: "Build processes the team can keep using",
-      body: "The result is a system your team recognizes — not a binder that stops being opened.",
-    },
-  ],
-} as const;
-
-/* -------------------------------------------------------------------------
- * Common problems
- * ---------------------------------------------------------------------- */
-
-export const problems = {
-  label: "Common problems",
-  headline: "Operational problems that quietly slow a practice down.",
-  intro:
-    "Most pharmacy owners, physicians and clinic owners are too busy running the practice to step back and diagnose why something feels harder than it should. These are the patterns that show up most often.",
-  items: [
-    {
-      title: "Your team depends too much on memory and informal habits.",
-      body: "Key steps live in someone's head instead of a written process, so consistency depends on who happens to be working that day.",
-    },
-    {
-      title: "Documentation becomes stressful when it is needed most.",
-      body: "Records get pulled together under pressure, right when an audit, inspection or review is already underway.",
-    },
-    {
-      title: "Growth creates more complexity than the current workflow can handle.",
-      body: "More patients, more staff and more locations add strain to processes that were only ever built for a smaller operation.",
-    },
-    {
-      title: "Owners know something is inefficient, but don't have time to diagnose it.",
-      body: "The friction is real, but stepping back to find its source means stepping away from the work that keeps the practice running.",
-    },
-    {
-      title: "Different staff members handle the same task in different ways.",
-      body: "Without a shared process, the same request gets a different answer depending on who's on shift.",
-    },
-    {
-      title: "The business is moving, but the system behind it is not keeping up.",
-      body: "The momentum is there. The structure to support it consistently, day after day, is not yet in place.",
-    },
-  ],
 } as const;
 
 /* -------------------------------------------------------------------------
@@ -203,51 +149,124 @@ export type Service = {
 
 export const services = {
   label: "Services",
-  headline: "Four areas of work.",
+  headline: "Six areas of work.",
   intro:
     "Engagements usually start in one area and expand into others as the picture gets clearer. Each is scoped to your organization.",
   items: [
     {
       number: "01",
-      title: "Pharmacy and Clinic Operations",
+      title: "Billing Support",
       summary:
-        "Improve everyday workflows, staff coordination, process consistency, and operational structure.",
+        "Structured billing workflows, supporting documentation, claim organization, reconciliation processes, and administrative optimization.",
       problem:
-        "Daily work runs on habit, so the same task is handled differently shift to shift.",
-      work: "We map how work moves through the practice and define the steps that stay consistent.",
-      outcome: "More consistent execution across the team, with less friction from shift to shift.",
+        "Billing tasks are handled inconsistently, and the documentation behind a claim isn't always organized before it goes out.",
+      work: "We structure the billing workflow, organize supporting documentation, and build a reconciliation process the team can repeat.",
+      outcome: "A steadier billing process with fewer administrative gaps.",
     },
     {
       number: "02",
-      title: "Growth and Performance",
+      title: "Clinical Documentation",
       summary:
-        "Identify operational barriers, strengthen business performance, and build systems that support sustainable growth.",
+        "Standardized templates, documentation workflows, SOPs, record organization, and systems designed for consistency and efficient retrieval.",
       problem:
-        "The practice wants to grow, but its operations were built for a smaller stage.",
-      work: "We find where capacity is lost, which constraints are structural, and what needs to be in place first.",
-      outcome: "Real visibility into where performance is held back, and a stronger structure to grow into.",
+        "Documentation varies by staff member, and records aren't always easy to find when they're needed.",
+      work: "We build standardized templates and documentation workflows, with SOPs that reflect how records are actually produced.",
+      outcome: "Consistent documentation, organized for efficient retrieval.",
     },
     {
       number: "03",
-      title: "Documentation and Audit Readiness",
+      title: "Patient Communication",
       summary:
-        "Organize records, improve documentation processes, develop SOPs, and help organizations prepare with greater confidence.",
+        "Structured processes for patient outreach, follow-ups, recalls, appointment coordination, and healthcare-service communication.",
       problem:
-        "Documentation is solid in some areas, thin in others, and prep starts only once a date is set.",
-      work: "We organize existing records, standardize how documentation is produced, and build SOPs that reflect real practice.",
-      outcome: "Calmer, steadier preparation, and the clarity of knowing where everything is.",
+        "Outreach, follow-ups and recalls depend on memory rather than a defined process.",
+      work: "We structure the workflows behind patient outreach, follow-ups, recalls and appointment coordination.",
+      outcome: "A more consistent, dependable communication process for patients and staff alike.",
     },
     {
       number: "04",
-      title: "Workflow and Digital Systems",
+      title: "Audit Readiness",
       summary:
-        "Coordinate existing tools, processes, and digital workflows so the organization's systems work together more effectively.",
+        "Organization, indexing, and review of existing documentation to improve record retrieval and preparedness for audits and reviews.",
       problem:
-        "Tools have piled up over time. Each works fine alone, but staff bridge the gaps manually.",
-      work: "We review the tools already in use, cut duplicated steps, and map how information should move.",
-      outcome: "Less day-to-day friction between your tools, and a clearer picture of how work moves.",
+        "Documentation is scattered across systems, and preparation only starts once an audit date is already set.",
+      work: "We organize, index, and review existing documentation ahead of time, not under pressure.",
+      outcome: "Faster record retrieval and calmer preparation when an audit or review arrives.",
+    },
+    {
+      number: "05",
+      title: "Insurance Due Diligence",
+      summary:
+        "Review and organization of payer requirements, coverage criteria, supporting documentation, and insurance-related administrative workflows.",
+      problem:
+        "Payer requirements and coverage criteria tend to get reviewed reactively, often after a claim has already gone out.",
+      work: "We review and organize payer requirements, coverage criteria, and the supporting documentation behind them.",
+      outcome: "A clearer, better-organized insurance administrative workflow.",
+    },
+    {
+      number: "06",
+      title: "Special Authorization Support",
+      summary:
+        "Workflows for identifying authorization requirements, assembling supporting documentation, tracking requests, and managing follow-up.",
+      problem:
+        "Authorization requirements are identified late, and requests stall without a clear tracking process.",
+      work: "We build workflows to identify authorization requirements, assemble supporting documentation, and track requests through to follow-up.",
+      outcome: "A defined process for authorization requests, from identification through follow-up.",
     },
   ] satisfies Service[],
+} as const;
+
+/** Short, subtle line summarizing what changes across engagements — not a repeat of the six service rows. */
+export const outcomesStrip = {
+  label: "Typical outcomes",
+  items: [
+    "Clearer documentation",
+    "Standardized workflows",
+    "Faster record retrieval",
+    "More consistent team execution",
+  ],
+} as const;
+
+/**
+ * Two short, audience-specific service framings — kept out of the main
+ * six-item list (which stays audience-neutral) and shown once, briefly, at
+ * the end of Services. Each pairs a heading with a single restrained
+ * regulatory clarification so neither audience reads the six core services
+ * as a substitute for licensed clinical judgment.
+ */
+export const audienceFocus = [
+  {
+    title: "Pharmacy Operations & Clinical-Service Support",
+    body: "Practical support for care-plan workflows, follow-ups, medication-review processes, documentation templates, SOPs, team responsibilities, and operational consistency.",
+    note: "Regulated patient-care services are provided only through appropriately licensed pharmacies and by professionals working within their authorization and supervision requirements.",
+  },
+  {
+    title: "Physician Clinic Documentation & Billing Workflow Support",
+    body: "Support for encounter-documentation workflows, administrative billing processes, patient follow-up systems, record organization, SOPs, and staff responsibilities.",
+    note: "Physicians retain responsibility for clinical judgment, the accuracy and completeness of patient records, billing-code selection, and claims submitted.",
+  },
+] as const;
+
+/* -------------------------------------------------------------------------
+ * Audit readiness
+ * ---------------------------------------------------------------------- */
+
+export const auditReadiness = {
+  label: "Audit Readiness",
+  headline: "Prepared, not pressured.",
+  intro:
+    "Preparation happens well before an audit or review date is set, not during it. The work is organizing what already exists so it can be found quickly when it's asked for.",
+  points: [
+    "Audit-readiness assessment",
+    "Care-plan and follow-up record organization",
+    "Billing-supporting-document organization",
+    "Record indexing and retrieval preparation",
+    "Identification of missing or incomplete records",
+    "SOPs for ongoing documentation",
+    "Post-audit workflow improvement",
+  ],
+  disclaimer:
+    "Al-Tina organizes, indexes, and reviews existing records for completeness and retrievability. We do not alter, backdate, fabricate, or recreate records as though they were documented contemporaneously. We do not provide legal representation or guarantee audit outcomes.",
 } as const;
 
 /* -------------------------------------------------------------------------
@@ -255,8 +274,8 @@ export const services = {
  * ---------------------------------------------------------------------- */
 
 export const approach = {
-  label: "Approach",
-  headline: "How an engagement works.",
+  label: "What to Expect",
+  headline: "What organizations can expect working with Al-Tina.",
   intro:
     "Engagements are tailored to your organization, not built from a standard package. This is the shape most of them follow.",
   steps: [
@@ -294,11 +313,10 @@ export const approach = {
 
 export const founderSection = {
   label: "Founder",
-  headline: "Healthcare operations, understood from inside the work.",
+  headline: "Healthcare operations consulting informed by clinical pharmacy experience.",
   body: [
-    "Al-Tina was founded by Usama “Sam” Algamli, a practising pharmacist based in Calgary. The perspective behind the work is a clinical one: Sam has spent his career inside healthcare operations rather than observing them from outside.",
+    "Al-Tina is led by Usama (Sam) Algamli, based in Calgary. The perspective behind the work comes from a clinical pharmacy background — an understanding of healthcare operations built from firsthand experience inside them, not from observing them at a distance.",
     "That matters in practice. Recommendations are made with an understanding of what a dispensary or clinic can realistically absorb during a working day, what staff will maintain once the engagement ends, and where a well-intentioned process quietly falls apart.",
-    "Sam leads every engagement personally. The person you speak with in the first conversation is the person doing the work.",
   ],
   principles: [
     {
@@ -306,51 +324,12 @@ export const founderSection = {
       body: "The conversation starts with the person responsible for understanding the practice, identifying friction, and shaping the operational approach — not a sales team.",
     },
     {
-      title: "No anonymous handoffs",
-      body: "Work is not passed to an unnamed team once the engagement begins.",
-    },
-    {
-      title: "Personal accountability",
-      body: "Recommendations carry his name, and he stays with them through implementation.",
+      title: "Founder-led accountability",
+      body: "Every engagement is founder-led, with direct accountability throughout the work. Recommendations carry his name, and he stays with them through implementation.",
     },
     {
       title: "Confidential engagements",
       body: "Client identities and internal operations are treated as private by default.",
-    },
-  ],
-} as const;
-
-/* -------------------------------------------------------------------------
- * Why Al-Tina
- * ---------------------------------------------------------------------- */
-
-export const whyAlTina = {
-  label: "Why Al-Tina",
-  headline: "What working with us is like.",
-  items: [
-    {
-      title: "Pharmacist-led perspective",
-      body: "The work is led by a practising pharmacist who understands healthcare operations from the inside.",
-    },
-    {
-      title: "Direct founder involvement",
-      body: "Sam is present throughout the engagement, from the first conversation to implementation.",
-    },
-    {
-      title: "Alberta-focused healthcare experience",
-      body: "The work is grounded in the Alberta operating environment and the realities of practising here.",
-    },
-    {
-      title: "Tailored operational systems",
-      body: "Processes are designed around your practice, your staffing and the tools you already use.",
-    },
-    {
-      title: "Built for regulated healthcare environments",
-      body: "Recommendations are shaped around the realities of pharmacies, clinics, documentation, workflows, and healthcare quality expectations.",
-    },
-    {
-      title: "Practical implementation, not generic reports",
-      body: "The work continues past the recommendation, into the part where it becomes routine.",
     },
   ],
 } as const;
@@ -364,41 +343,13 @@ export const whoWeServe = {
   headline: "Healthcare practices with operational complexity.",
   intro:
     "Al-Tina supports pharmacy businesses, physician-led clinics, and growing healthcare organizations with practical systems for growth, consistency, and operational control.",
-  groups: [
-    {
-      heading: "Pharmacy",
-      items: [
-        {
-          title: "Community pharmacies",
-          body: "Multi-staff dispensaries balancing volume, consistency and documentation.",
-        },
-        {
-          title: "Independent pharmacy owners",
-          body: "Owner-operators carrying both the clinical and the business load.",
-        },
-        {
-          title: "Growing healthcare organizations",
-          body: "Operations adding locations, staff or services faster than their systems were built for.",
-        },
-      ],
-    },
-    {
-      heading: "Physician-led practice",
-      items: [
-        {
-          title: "Physician-led clinics",
-          body: "Practices where clinical leadership also carries operational responsibility.",
-        },
-        {
-          title: "Family medicine practices",
-          body: "Teams managing continuity of care alongside administrative demands.",
-        },
-        {
-          title: "Specialty clinics",
-          body: "Focused practices with referral, scheduling and documentation requirements of their own.",
-        },
-      ],
-    },
+  audiences: [
+    "Community pharmacies",
+    "Independent pharmacies",
+    "Family medicine clinics",
+    "Specialty clinics",
+    "Physician offices",
+    "Healthcare organizations",
   ],
 } as const;
 
@@ -427,7 +378,9 @@ export const confidentiality = {
     },
   ],
   closingNote:
-    "Formal confidentiality agreements or data protection agreements can be established before work begins, where required.",
+    "Al-Tina supports the information workflows behind healthcare operations. Specialized legal, privacy, cybersecurity, and technology-implementation work is coordinated with appropriately qualified professionals where required.",
+  closingNoteSecondary:
+    "Where required, formal confidentiality or data-protection agreements can be established before work begins.",
 } as const;
 
 /* -------------------------------------------------------------------------
@@ -439,10 +392,24 @@ export const contact = {
   headline:
     "Every healthcare organization operates differently. Start with a direct conversation.",
   body: "Start with a direct conversation about your practice, your current systems, and where operations feel harder than they should.",
-  primaryCta: "Call Sam directly",
   secondaryCta: "Email Al-Tina",
   /** Shown only once a response-time commitment is confirmed; omitted while null. */
   responseNote: null as string | null,
+} as const;
+
+/* -------------------------------------------------------------------------
+ * Footer legal
+ * ---------------------------------------------------------------------- */
+
+export const footerLegal = {
+  disclaimer:
+    "Al-Tina provides healthcare operations consulting, workflow analysis, documentation organization, SOP development, and audit-readiness support. Services do not constitute legal advice, regulatory representation, cybersecurity certification, or guarantees of billing, audit, revenue, compliance, or clinical outcomes. Regulated clinical activities remain subject to applicable authorization, supervision, and client-organization requirements.",
+  links: [
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms of Use", href: "/terms-of-use" },
+    { label: "Accessibility", href: "/accessibility" },
+    { label: "Contact", href: "#contact" },
+  ],
 } as const;
 
 /* -------------------------------------------------------------------------
@@ -450,11 +417,11 @@ export const contact = {
  * ---------------------------------------------------------------------- */
 
 export const meta = {
-  title: "Al-Tina — Healthcare Operations Advisory | Calgary, Alberta",
+  title: "Al-Tina — Healthcare Operations Consulting | Calgary, Alberta",
   shortTitle: "Al-Tina",
   description:
-    "Al-Tina is a founder-led healthcare operations and growth consulting practice in Calgary, Alberta, working with pharmacies and physician-led clinics on workflows, documentation, audit readiness and sustainable growth.",
-  ogTitle: "Al-Tina — Healthcare Operations Advisory",
+    "Al-Tina is a founder-led healthcare operations consulting practice in Calgary, Alberta, helping community pharmacies and physician clinics with billing support, clinical documentation, patient communication, and audit readiness.",
+  ogTitle: "Al-Tina — Healthcare Operations Consulting",
   ogDescription:
-    "Founder-led operations and growth consulting for pharmacies and physician-led clinics in Calgary, Alberta.",
+    "Better systems for pharmacies and clinics — founder-led operations consulting in Calgary, Alberta.",
 } as const;

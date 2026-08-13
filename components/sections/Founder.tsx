@@ -120,7 +120,7 @@ export function Founder() {
               ))}
             </div>
 
-            <ul className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            <ul className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-3">
               {founderSection.principles.map((principle, index) => (
                 <li
                   key={principle.title}

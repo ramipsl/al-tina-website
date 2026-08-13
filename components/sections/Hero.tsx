@@ -1,5 +1,5 @@
 import { hero } from "@/data/site";
-import { ActionLink } from "@/components/ui/Actions";
+import { ActionLink, QuietLink } from "@/components/ui/Actions";
 import { Container } from "@/components/ui/Primitives";
 import { HeroBackground } from "@/components/ui/HeroBackground";
 import { panel } from "@/components/ui/Panel";
@@ -40,14 +40,21 @@ export function Hero() {
               {hero.body}
             </p>
 
-            <div data-reveal="" style={delay(240)} className="mt-12">
+            <div
+              data-reveal=""
+              style={delay(240)}
+              className="mt-12 flex flex-wrap items-center gap-4"
+            >
               <ActionLink
-                href="#services"
+                href={hero.primaryCta.href}
                 variant="outline"
                 className="!border-rule/70 !bg-ivory/92 rounded-xl !shadow-[0_12px_32px_-14px_rgba(22,63,50,0.32)] !backdrop-blur-md hover:!bg-forest/12 hover:!border-forest/75"
               >
-                See how Al-Tina helps
+                {hero.primaryCta.label}
               </ActionLink>
+              <QuietLink href={hero.secondaryCta.href}>
+                {hero.secondaryCta.label}
+              </QuietLink>
             </div>
           </div>
         </div>
