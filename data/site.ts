@@ -256,20 +256,14 @@ export const founderSection = {
     "Al-Tina is led by Usama (Sam) Algamli, based in Calgary. The perspective behind the work comes from a clinical pharmacy background — an understanding of healthcare operations built from firsthand experience inside them, not from observing them at a distance.",
     "That matters in practice. Recommendations are made with an understanding of what a dispensary or clinic can realistically absorb during a working day, what staff will maintain once the engagement ends, and where a well-intentioned process quietly falls apart.",
   ],
-  principles: [
-    {
-      title: "Direct founder involvement",
-      body: "The conversation starts with the person responsible for understanding the practice, identifying friction, and shaping the operational approach — not a sales team.",
-    },
-    {
-      title: "Founder-led accountability",
-      body: "Every engagement is founder-led, with direct accountability throughout the work. Recommendations carry his name, and he stays with them through implementation.",
-    },
-    {
-      title: "Confidential engagements",
-      body: "Client identities and internal operations are treated as private by default.",
-    },
-  ],
+  /**
+   * One assurance statement in place of three separately headed blocks. It
+   * must keep all three commitments intact: Sam personally leads discovery
+   * and shapes the approach, he stays accountable through implementation,
+   * and client identity is private by default.
+   */
+  assurance:
+    "Every engagement is founder-led. Sam personally leads discovery, shapes the operational approach, and stays directly accountable through implementation. Client identities and internal operations are treated as private by default.",
 } as const;
 
 /**
@@ -329,6 +323,9 @@ export const professionalStanding = {
       {
         name: "Provisional Pharmacist",
         issuer: "Alberta College of Pharmacy",
+        /* Stands in for the removed category heading: this is what keeps the
+           row from reading as a fifth certification. */
+        meta: "Professional registration",
       },
     ],
   },
@@ -355,12 +352,16 @@ export const professionalStanding = {
     },
   ],
 
-  /** Course completion. Never to be relabelled as certification. */
-  trainingNote:
-    "Training reflects course completion and continuing education, not certification.",
+  /**
+   * Shown in the disclosure summary, not below it — the qualifier has to be
+   * readable while the group is collapsed, which is its default state.
+   * Never to be relabelled as certification.
+   */
+  trainingNote: "Coursework and continuing education, not certifications.",
 
   recognition: {
     title: "Professional recognition & service",
+    note: "Professional contribution and service, not certifications.",
     items: [
       "Selected for the BPS Ambassador 2027–2028 term",
       "BPS BCPMP Examination Item Writer — 2026",

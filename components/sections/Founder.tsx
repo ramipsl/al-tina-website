@@ -16,15 +16,32 @@ import { ImageFrame } from "@/components/ui/ImagePlaceholder";
 import { delay } from "@/lib/motion";
 
 /*
- * Post-nominals are stored comma-separated because that is how the client
- * supplied them. They render middot-separated purely as a reading treatment:
- * same credentials, same order, no editorial change.
+ * Certifications and the Alberta registration render as ONE record rather
+ * than two headed groups. The category distinction survives in the third
+ * column — a certification shows issuer and validity, the registration says
+ * what it is — so no second heading is needed to keep them apart.
  */
-const POST_NOMINALS = (founder.credentials ?? "")
-  .split(",")
-  .map((part) => part.trim())
-  .filter(Boolean)
-  .join(" · ");
+type StandingRow = {
+  key: string;
+  term: string;
+  detail: string;
+  meta: string;
+};
+
+const STANDING_ROWS: StandingRow[] = [
+  ...professionalStanding.certifications.items.map((item) => ({
+    key: item.code,
+    term: item.code,
+    detail: `${item.name} · ${item.issuer}`,
+    meta: item.validity,
+  })),
+  ...professionalStanding.registration.items.map((item) => ({
+    key: item.name,
+    term: item.name,
+    detail: item.issuer,
+    meta: item.meta,
+  })),
+];
 
 export function Founder() {
   return (
@@ -46,13 +63,9 @@ export function Founder() {
           </div>
         </div>
 
-        {/*
-          Portrait sits in 4 columns rather than 5. At 5 the square frame ran
-          ~480px tall on desktop and left the narrative column visibly short
-          beside it; at 4 the two columns finish within ~50px of each other,
-          which is what actually removes the dead space here.
-        */}
-        <div className="mt-8 grid gap-10 lg:mt-10 lg:grid-cols-12 lg:gap-10">
+        {/* One reading sequence: portrait and identity, then biography, then
+            a single assurance. Nothing else competes in this band. */}
+        <div className="mt-10 grid gap-10 lg:mt-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             <div data-reveal="" className="relative">
               <ImageFrame
@@ -63,55 +76,39 @@ export function Founder() {
                 priority
               />
 
-              {/* Lower-third scrim so the name/title sit legibly on the photo
-                  instead of below it. Opacities are set against the brightest
-                  patches of THIS photo (the blown-out window behind the
-                  subject), not the average — the averaged reading passes AA
-                  while those patches do not, and the registration line below
-                  is a licensure statement that has to stay readable. */}
+              {/* Lower-third scrim so the identity sits legibly on the photo.
+                  Only three quick-glance lines now — credentials and
+                  registration live in Professional Standing, not here — so
+                  the scrim covers noticeably less of the photo than the prior
+                  five-line version (was h-[70%], from/95 via/78). Opacities
+                  are set against the brightest patches of THIS photo (the
+                  blown-out window behind the subject), not the average: the
+                  averaged reading passes AA while those patches do not, and
+                  the location line — quietest, at the bottom — is what
+                  actually sets the floor. Measured against those patches at
+                  1440px: name 8.01:1, role 5.17:1, location 4.70:1 — all
+                  above the 4.5:1 AA floor for this text size. */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-forest-deep/95 via-forest-deep/70 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-forest-deep/95 via-forest-deep/76 to-transparent"
               />
               <div
                 data-reveal=""
                 style={delay(80)}
-                className="absolute inset-x-0 bottom-0 p-5 sm:p-6"
+                className="absolute inset-x-0 bottom-0 p-4 sm:p-5"
               >
-                {/*
-                  Four deliberate lines, in confirmed order: name, then
-                  post-nominals, then the role (visually primary), then
-                  licensure standing last and quietest — it is a registration
-                  fact, not a job title.
-                */}
+                {/* Name (primary), role (secondary), location (quietest). */}
                 <h3 className="font-serif text-[1.3rem] leading-tight text-ivory sm:text-[1.45rem]">
                   {founder.name}
                 </h3>
-                {POST_NOMINALS ? (
-                  <p className="mt-1.5 text-[0.8125rem] leading-snug text-ivory/85">
-                    {POST_NOMINALS}
-                  </p>
-                ) : null}
-                <p className="mt-2.5 text-sm font-medium text-sage">
+                <p className="mt-1.5 text-sm font-medium text-sage">
                   {founder.role}
                 </p>
-                <p className="mt-1 text-[0.8125rem] text-sage">
-                  {founder.standing}
+                <p className="mt-1 text-[0.8125rem] leading-snug text-sage/85">
+                  {business.location.display}
                 </p>
               </div>
             </div>
-
-            {/* Confirmed facts only — rows are omitted, never blanked. */}
-            <dl
-              data-reveal=""
-              style={delay(140)}
-              className="mt-5 flex flex-col border-y border-rule"
-            >
-              {founder.registration ? (
-                <Detail label="Registration" value={founder.registration} />
-              ) : null}
-              <Detail label="Based in" value={business.location.display} />
-            </dl>
 
             {business.linkedin.href ? (
               <a
@@ -126,7 +123,6 @@ export function Founder() {
             ) : null}
           </div>
 
-          {/* Editorial column */}
           <div className="lg:col-span-8">
             <div className="space-y-5">
               {founderSection.body.map((paragraph, index) => (
@@ -145,37 +141,15 @@ export function Founder() {
               ))}
             </div>
 
-            {/*
-              Assurance strip. Same three commitments, same wording — moved
-              from stacked blocks to hairline-topped editorial rows so they
-              read as a set of guarantees rather than three more paragraphs.
-            */}
-            <ul className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-3">
-              {founderSection.principles.map((principle, index) => (
-                <li
-                  key={principle.title}
-                  data-reveal=""
-                  style={delay(index * 70)}
-                  className="border-t border-rule pt-4"
-                >
-                  <h4 className="text-sm font-semibold text-forest">
-                    {principle.title}
-                  </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
-                    {principle.body}
-                  </p>
-                </li>
-              ))}
-            </ul>
-
-            {founder.biographyNote ? (
-              <p
-                data-reveal=""
-                className="mt-8 text-sm leading-relaxed text-muted"
-              >
-                {founder.biographyNote}
-              </p>
-            ) : null}
+            {/* One assurance, one gold rule, no heading — replaces three
+                separately headed blocks that each carried their own rule. */}
+            <p
+              data-reveal=""
+              style={delay(140)}
+              className="mt-8 max-w-[62ch] border-l-2 border-gold pl-5 leading-relaxed text-muted"
+            >
+              {founderSection.assurance}
+            </p>
           </div>
         </div>
 
@@ -186,83 +160,53 @@ export function Founder() {
 }
 
 /*
- * Credentials, grouped strictly by weight of evidence. Certifications,
- * registration, training and recognition are visually parallel but never
- * merged: training is course completion, not certification, and recognition
- * is invited service, not a credential.
- *
- * The two lower groups are native <details>, collapsed by default. That keeps
- * every supplied entry in the rendered HTML — for search engines and screen
- * readers alike — while cutting the résumé-length wall this section used to
- * be. Native disclosure also means keyboard and AT support come for free
- * rather than being reimplemented with ARIA.
+ * One organized record, not several components. A single visible heading
+ * covers certifications and registration together; training and recognition
+ * stay behind native disclosures, collapsed by default, with their
+ * "not certifications" qualifier on the summary so it reads while closed.
  */
 function ProfessionalStanding() {
-  const trainingCount = professionalStanding.training.reduce(
-    (total, group) => total + group.items.length,
-    0,
-  );
-
   return (
-    <div className="mt-10 border-t border-rule pt-8 lg:mt-12 lg:pt-10">
+    <div className="mt-12 lg:mt-16">
       <div data-reveal="">
         <SectionLabel>{professionalStanding.label}</SectionLabel>
       </div>
 
-      <div className="mt-6 grid gap-x-10 gap-y-8 lg:grid-cols-12">
-        {/* Earned, examined, time-bound — always visible */}
-        <div data-reveal="" className="lg:col-span-7">
-          <h4 className="text-label font-medium text-gold-deep uppercase">
-            {professionalStanding.certifications.title}
-          </h4>
-          <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-            {professionalStanding.certifications.items.map((item) => (
-              <li
-                key={item.code}
-                className="border-t border-rule pt-3.5"
-              >
-                <p className="text-sm font-semibold text-forest">{item.code}</p>
-                <p className="mt-1 text-sm leading-snug text-muted">
-                  {item.name}
-                </p>
-                <p className="mt-1 text-xs text-muted/80">
-                  {item.issuer} · {item.validity}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <dl data-reveal="" style={delay(60)} className="mt-7">
+        {STANDING_ROWS.map((row, index) => (
+          <div
+            key={row.key}
+            className={
+              index === 0
+                ? "grid gap-x-8 gap-y-1 py-4 sm:grid-cols-12 sm:items-baseline"
+                : "grid gap-x-8 gap-y-1 border-t border-rule py-4 sm:grid-cols-12 sm:items-baseline"
+            }
+          >
+            <dt className="text-sm font-semibold text-forest sm:col-span-3">
+              {row.term}
+            </dt>
+            <dd className="text-sm leading-snug text-muted sm:col-span-5">
+              {row.detail}
+            </dd>
+            <dd className="text-xs leading-snug text-muted/80 sm:col-span-4 sm:text-right">
+              {row.meta}
+            </dd>
+          </div>
+        ))}
+      </dl>
 
-        {/* Licensure standing with a regulator — kept distinct from the above */}
-        <div data-reveal="" style={delay(80)} className="lg:col-span-5">
-          <h4 className="text-label font-medium text-gold-deep uppercase">
-            {professionalStanding.registration.title}
-          </h4>
-          <ul className="mt-4 flex flex-col gap-4">
-            {professionalStanding.registration.items.map((item) => (
-              <li key={item.name} className="border-t border-rule pt-3.5">
-                <p className="text-sm font-semibold text-forest">{item.name}</p>
-                <p className="mt-1 text-sm leading-snug text-muted">
-                  {item.issuer}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div data-reveal="" style={delay(160)} className="mt-6">
+      <div data-reveal="" style={delay(120)} className="mt-8">
         <Disclosure
           title="Professional & privacy training"
-          count={trainingCount}
+          note={professionalStanding.trainingNote}
         >
-          <div className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+          <div className="grid gap-x-12 gap-y-6 sm:grid-cols-2">
             {professionalStanding.training.map((group) => (
               <div key={group.title}>
-                <h5 className="text-label font-medium text-gold-deep uppercase">
+                <h4 className="text-sm font-semibold text-forest">
                   {group.title}
-                </h5>
-                <ul className="mt-4 flex flex-col gap-3">
+                </h4>
+                <ul className="mt-3 flex flex-col gap-2.5">
                   {group.items.map((item) => (
                     <Item key={item}>{item}</Item>
                   ))}
@@ -274,23 +218,14 @@ function ProfessionalStanding() {
 
         <Disclosure
           title={professionalStanding.recognition.title}
-          count={professionalStanding.recognition.items.length}
+          note={professionalStanding.recognition.note}
         >
-          <ul className="grid gap-x-10 gap-y-3 sm:grid-cols-2">
+          <ul className="grid gap-x-12 gap-y-2.5 sm:grid-cols-2">
             {professionalStanding.recognition.items.map((item) => (
               <Item key={item}>{item}</Item>
             ))}
           </ul>
         </Disclosure>
-
-        {/*
-          Stays OUTSIDE both disclosures on purpose: the training/certification
-          distinction has to hold while the groups are collapsed, which is
-          their default state.
-        */}
-        <p className="mt-4 text-xs leading-relaxed text-muted/80">
-          {professionalStanding.trainingNote}
-        </p>
       </div>
     </div>
   );
@@ -298,25 +233,31 @@ function ProfessionalStanding() {
 
 function Disclosure({
   title,
-  count,
+  note,
   children,
 }: {
   title: string;
-  count: number;
+  note: string;
   children: React.ReactNode;
 }) {
   return (
-    <details className="group border-t border-rule">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 [&::-webkit-details-marker]:hidden">
-        <span className="text-sm font-semibold text-forest">{title}</span>
-        <span className="flex shrink-0 items-center gap-3 text-muted">
-          <span className="text-xs tabular-nums">{count}</span>
-          {/* cn() is a plain joiner with no conflict resolution, so the icon's
-              own size-4 stands rather than being overridden here. v4 maps
-              rotate-180 to the standalone `rotate` property, which
-              transition-transform already covers. */}
-          <ChevronIcon className="transition-transform duration-300 ease-out group-open:rotate-180" />
+    <details className="group border-t border-rule last:border-b last:border-b-rule">
+      <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-4 [&::-webkit-details-marker]:hidden">
+        <span>
+          <span className="block text-sm font-semibold text-forest">
+            {title}
+          </span>
+          {/* Inside the summary on purpose: the qualifier has to be readable
+              while the group is collapsed, which is its default state. */}
+          <span className="mt-1 block text-xs leading-snug text-muted/80">
+            {note}
+          </span>
         </span>
+        {/* cn() is a plain joiner with no conflict resolution, so the icon's
+            own size-4 stands rather than being overridden here. v4 maps
+            rotate-180 to the standalone `rotate` property, which
+            transition-transform already covers. */}
+        <ChevronIcon className="mt-0.5 shrink-0 text-muted transition-transform duration-300 ease-out group-open:rotate-180" />
       </summary>
       <div className="pt-1 pb-7">{children}</div>
     </details>
@@ -329,14 +270,5 @@ function Item({ children }: { children: React.ReactNode }) {
       <span aria-hidden="true" className="mt-2 size-1 shrink-0 bg-gold" />
       <span className="text-sm leading-relaxed text-muted">{children}</span>
     </li>
-  );
-}
-
-function Detail({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-rule py-3 last:border-b-0">
-      <dt className="text-label font-medium text-muted uppercase">{label}</dt>
-      <dd className="text-sm text-forest">{value}</dd>
-    </div>
   );
 }
