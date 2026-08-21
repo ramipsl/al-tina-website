@@ -126,6 +126,19 @@ function ServiceRow({ service }: { service: Service }) {
           />
           <Facet label="The outcome" value={service.outcome} delayMs={240} />
         </dl>
+
+        {/* Boundary wording for services that need it — carried over from the
+            standalone Audit Readiness section so the safeguard travels with
+            the service it constrains. */}
+        {service.safeguard ? (
+          <p
+            data-reveal=""
+            style={delay(300)}
+            className="mt-6 max-w-[68ch] border-l-2 border-gold pl-5 text-xs leading-relaxed text-muted"
+          >
+            {service.safeguard}
+          </p>
+        ) : null}
       </div>
     </article>
   );

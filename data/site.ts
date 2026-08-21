@@ -88,21 +88,17 @@ export const siteUrl = domainIsPlaceholder
   : `https://${business.domain}`;
 
 /**
- * DRAFT — client-review credentials, 2026-08-13. Sam's title, board
- * certifications and licensure status are supplied as this revision's
- * working draft and are explicitly NOT yet confirmed for accuracy.
- * `standing`, `credentials` and `role` are the fields to correct once the
- * client reviews this pass — everything else in this object was already
- * confirmed in an earlier round.
+ * Title, board certifications and licensure standing were supplied by the
+ * client for publication in this revision and are treated as confirmed.
+ * Change them only on the client's instruction — they are regulated
+ * professional claims, not editorial copy.
  */
 export const founder = {
   name: "Usama (Sam) Algamli",
   shortName: "Sam",
   role: "Founder & Principal Consultant",
-  /** DRAFT — licensure status/jurisdiction as supplied, unconfirmed. */
   standing: "Provisional Pharmacist, Alberta",
-  /** DRAFT — board certifications as supplied, unconfirmed. */
-  credentials: "BCPP, BCOP" as string | null,
+  credentials: "BCPP, BCOP, PMP®, RAC-Drugs" as string | null,
   registration: null as string | null,
   /** Optional extra biography paragraph. Omitted from the page while null. */
   biographyNote: null as string | null,
@@ -114,8 +110,6 @@ export const founder = {
 
 export const navigation = [
   { label: "Services", href: "#services" },
-  { label: "Audit Readiness", href: "#audit-readiness" },
-  { label: "What to Expect", href: "#approach" },
   { label: "Founder", href: "#founder" },
   { label: "Who We Serve", href: "#who-we-serve" },
   { label: "Contact", href: "#contact" },
@@ -145,6 +139,8 @@ export type Service = {
   problem: string;
   work: string;
   outcome: string;
+  /** Optional boundary wording, rendered under the facets when present. */
+  safeguard?: string;
 };
 
 export const services = {
@@ -192,6 +188,8 @@ export const services = {
         "Documentation is scattered across systems, and preparation only starts once an audit date is already set.",
       work: "We organize, index, and review existing documentation ahead of time, not under pressure.",
       outcome: "Faster record retrieval and calmer preparation when an audit or review arrives.",
+      safeguard:
+        "Al-Tina organizes and indexes existing records and identifies apparent documentation gaps for the organization’s review. It does not alter, backdate, fabricate, or recreate records or guarantee audit outcomes.",
     },
     {
       number: "05",
@@ -248,66 +246,6 @@ export const audienceFocus = [
 ] as const;
 
 /* -------------------------------------------------------------------------
- * Audit readiness
- * ---------------------------------------------------------------------- */
-
-export const auditReadiness = {
-  label: "Audit Readiness",
-  headline: "Prepared, not pressured.",
-  intro:
-    "Preparation happens well before an audit or review date is set, not during it. The work is organizing what already exists so it can be found quickly when it's asked for.",
-  points: [
-    "Audit-readiness assessment",
-    "Care-plan and follow-up record organization",
-    "Billing-supporting-document organization",
-    "Record indexing and retrieval preparation",
-    "Identification of missing or incomplete records",
-    "SOPs for ongoing documentation",
-    "Post-audit workflow improvement",
-  ],
-  disclaimer:
-    "Al-Tina organizes, indexes, and reviews existing records for completeness and retrievability. We do not alter, backdate, fabricate, or recreate records as though they were documented contemporaneously. We do not provide legal representation or guarantee audit outcomes.",
-} as const;
-
-/* -------------------------------------------------------------------------
- * Approach
- * ---------------------------------------------------------------------- */
-
-export const approach = {
-  label: "What to Expect",
-  headline: "What organizations can expect working with Al-Tina.",
-  intro:
-    "Engagements are tailored to your organization, not built from a standard package. This is the shape most of them follow.",
-  steps: [
-    {
-      number: "01",
-      title: "Introductory Conversation",
-      body: "A direct conversation with Sam to understand the organization and determine whether there is a strong fit. If there is not, we will say so.",
-    },
-    {
-      number: "02",
-      title: "Operational Assessment",
-      body: "A review of existing workflows, documentation, systems, goals and friction points, based on how the practice runs day to day.",
-    },
-    {
-      number: "03",
-      title: "Strategy and System Design",
-      body: "Practical recommendations and tailored processes developed around the organization's real environment, staffing and constraints.",
-    },
-    {
-      number: "04",
-      title: "Implementation and Optimization",
-      body: "Working alongside the team to put the system into practice, refine it against real use, and strengthen long-term consistency.",
-    },
-  ],
-  /**
-   * Deliberately makes no claim about cost — that commercial term isn't
-   * confirmed yet. Once it is, this can say "complimentary" outright.
-   */
-  note: "There's no obligation attached to the introductory conversation — it exists to confirm there's a fit, for both sides, before anything moves forward.",
-} as const;
-
-/* -------------------------------------------------------------------------
  * Founder
  * ---------------------------------------------------------------------- */
 
@@ -332,6 +270,104 @@ export const founderSection = {
       body: "Client identities and internal operations are treated as private by default.",
     },
   ],
+} as const;
+
+/**
+ * Professional standing, grouped by weight of evidence. The three groups are
+ * deliberately NOT interchangeable and must not be merged or relabelled:
+ *
+ *   certifications — earned, examined, and time-bound by an issuing body
+ *   registration   — current licensure standing with a regulator
+ *   training       — course completion only; never described as certification
+ *   recognition    — invited service and appointments, not credentials
+ *
+ * Every entry below was supplied by the client for publication.
+ *
+ * Credential and certificate numbers (PMP, BPS, ACP, TCPS, PHIA) are held by
+ * the client and are deliberately NOT published here. The Syndicate of Iraqi
+ * Pharmacists registration is also omitted: the supplied document carried a
+ * 2025-12-31 expiry, so it does not establish current standing. That is a
+ * limit of the document only — it says nothing about the registration
+ * itself, and the site must not characterise it either way.
+ */
+export const professionalStanding = {
+  label: "Professional standing",
+
+  certifications: {
+    title: "Professional certifications",
+    items: [
+      {
+        code: "RAC-Drugs",
+        name: "Regulatory Affairs Certification (Drugs)",
+        issuer: "RAPS",
+        validity: "Earned 2026",
+      },
+      {
+        code: "PMP®",
+        name: "Project Management Professional",
+        issuer: "PMI",
+        validity: "Valid 2026–2029",
+      },
+      {
+        code: "BCOP",
+        name: "Board-Certified Oncology Pharmacist",
+        issuer: "BPS",
+        validity: "Active through December 31, 2032",
+      },
+      {
+        code: "BCPP",
+        name: "Board-Certified Psychiatric Pharmacist",
+        issuer: "BPS",
+        validity: "Active through December 31, 2032",
+      },
+    ],
+  },
+
+  registration: {
+    title: "Professional registration",
+    items: [
+      {
+        name: "Provisional Pharmacist",
+        issuer: "Alberta College of Pharmacy",
+      },
+    ],
+  },
+
+  training: [
+    {
+      title: "Selected professional training",
+      items: [
+        "ICH E6(R3) Good Clinical Practice — valid through July 14, 2028",
+        "TCPS 2: CORE-2022 — Canadian research ethics",
+        "ACP Professionalism: Leadership, Communication & Collaboration",
+        "Pharmaceutical Care of Asthmatic Patients — 10 CME credits",
+      ],
+    },
+    {
+      title: "Privacy and access training",
+      items: [
+        "Access and Privacy in the Government of Saskatchewan — Government of Saskatchewan",
+        "FOIPPA Foundations: Privacy and Access Fundamentals",
+        "Manitoba PHIA Online Training — Administrator Version",
+        "Manitoba PHIA Online Training — Direct PHI Version",
+        "Privacy Legislation Training — BIS Safety Training, covering FOIP, PIPEDA, and PIPA",
+      ],
+    },
+  ],
+
+  /** Course completion. Never to be relabelled as certification. */
+  trainingNote:
+    "Training reflects course completion and continuing education, not certification.",
+
+  recognition: {
+    title: "Professional recognition & service",
+    items: [
+      "Selected for the BPS Ambassador 2027–2028 term",
+      "BPS BCPMP Examination Item Writer — 2026",
+      "BPS Psychiatric Pharmacy Standard-Setting Participant — 2026",
+      "ASHP Oncology Specialty Field Tester — 2026",
+    ],
+  },
 } as const;
 
 /* -------------------------------------------------------------------------
@@ -362,7 +398,21 @@ export const confidentiality = {
   headline: "Confidentiality and protection of health information.",
   intro:
     "Privacy and responsible information handling are built into every engagement Al-Tina undertakes. The same governance and risk-reduction awareness applies across healthcare operations, patient-related information, clinical workflows, documentation, and the business systems that support them.",
-  regulations: ["HIA", "PIPA", "HIPAA where relevant"],
+  /**
+   * Frameworks considered during an engagement — NOT credentials, and not a
+   * claim of certification or compliance. The qualifier above them is load
+   * bearing: keep them together.
+   */
+  frameworksQualifier:
+    "Relevant privacy frameworks are considered according to the client, jurisdiction, and engagement scope.",
+  frameworks: [
+    "Alberta HIA",
+    "Alberta PIPA",
+    "British Columbia PIPA",
+    "Saskatchewan HIPA",
+    "Manitoba PHIA",
+    "PIPEDA (where applicable)",
+  ],
   pillars: [
     {
       title: "Privacy and regulatory awareness",

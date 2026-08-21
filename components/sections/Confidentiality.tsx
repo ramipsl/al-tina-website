@@ -35,18 +35,29 @@ export function Confidentiality() {
               {confidentiality.intro}
             </p>
 
+            {/* The qualifier carries the meaning; the chips below are the
+                frameworks it scopes. These two belong together — a bare chip
+                row would read as a claim of certification. */}
+            <p
+              data-reveal=""
+              style={delay(240)}
+              className="mt-10 max-w-[62ch] text-sm leading-relaxed text-sage"
+            >
+              {confidentiality.frameworksQualifier}
+            </p>
+
             <ul
               data-reveal=""
-              style={delay(260)}
-              className="mt-8 flex flex-wrap gap-3"
+              style={delay(280)}
+              className="mt-5 flex flex-wrap gap-2.5"
             >
-              {confidentiality.regulations.map((regulation) => (
+              {confidentiality.frameworks.map((framework) => (
                 <li
-                  key={regulation}
+                  key={framework}
                   className="inline-flex items-center gap-2 rounded-md border border-rule-dark px-3 py-1.5 text-[0.7rem] font-medium tracking-wide text-sage"
                 >
                   <span aria-hidden="true" className="size-1 shrink-0 bg-gold" />
-                  {regulation}
+                  {framework}
                 </li>
               ))}
             </ul>
