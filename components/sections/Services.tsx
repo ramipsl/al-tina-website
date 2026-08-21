@@ -24,37 +24,72 @@ export function Services() {
     <Section id="services" surface="white">
       <Container>
         <Rule />
-        <div className="grid gap-10 pt-12 lg:grid-cols-12 lg:gap-8 lg:pt-16">
+        <div className="grid gap-8 pt-8 lg:grid-cols-12 lg:gap-8 lg:pt-10">
           <div className="lg:col-span-4">
             <div data-reveal="">
               <SectionLabel>{services.label}</SectionLabel>
             </div>
+
+            {/*
+              Editorial section counter. It restates the count already given
+              in the heading, so it is aria-hidden — a screen reader should
+              hear "Six areas of work." once, not a stray "06" before it.
+              Its clamp is tuned to stay under the h2's clamp at BOTH ends —
+              a flatter curve here overtook the heading at mobile, where the
+              h2 bottoms out at 2rem — so it anchors the empty left column
+              without ever competing with the heading for first read.
+            */}
+            <div
+              data-reveal=""
+              style={delay(60)}
+              aria-hidden="true"
+              className="mt-7 flex items-end gap-4 lg:mt-9"
+            >
+              <span className="font-serif text-[clamp(1.75rem,1.1rem+2.1vw,3rem)] leading-[0.85] tabular-nums text-gold-deep">
+                06
+              </span>
+              <span className="mb-1.5 h-px w-10 bg-gold/70" />
+            </div>
           </div>
+
           <div className="lg:col-span-8">
             <div data-reveal="">
               <SectionHeading>{services.headline}</SectionHeading>
             </div>
             <div data-reveal="" style={delay(80)}>
-              <Lead className="mt-8">{services.intro}</Lead>
+              <Lead className="mt-6">{services.intro}</Lead>
             </div>
 
-            {/* Subtle outcomes strip — one editorial line, not a fifth set of cards. */}
-            <div
-              data-reveal=""
-              style={delay(140)}
-              className="mt-10 flex flex-wrap items-baseline gap-x-3 gap-y-2 border-t border-rule pt-6"
-            >
-              <span className="text-label font-medium text-gold-deep uppercase">
+            {/* Four scannable outcomes rather than one run-on line. Hairline
+                tops and gold ticks, matching the marker language used by the
+                confidentiality pillars and the founder standing lists. */}
+            <div data-reveal="" style={delay(140)} className="mt-8">
+              <p className="text-label font-medium text-gold-deep uppercase">
                 {outcomesStrip.label}
-              </span>
-              <span className="text-sm leading-relaxed text-muted">
-                {outcomesStrip.items.join(" · ")}
-              </span>
+              </p>
+              <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 lg:grid-cols-4">
+                {outcomesStrip.items.map((item, index) => (
+                  <li
+                    key={item}
+                    data-reveal=""
+                    style={delay(180 + index * 50)}
+                    className="flex items-start gap-2.5 border-t border-rule pt-3"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-1.5 size-1 shrink-0 bg-gold"
+                    />
+                    <span className="text-sm leading-snug text-muted">
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 sm:mt-16 lg:mt-20">
+        <div className="mt-9 sm:mt-10 lg:mt-12">
           {services.items.map((service) => (
             <ServiceRow key={service.number} service={service} />
           ))}

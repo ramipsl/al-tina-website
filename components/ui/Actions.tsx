@@ -63,6 +63,24 @@ export function ArrowIcon({ className }: { className?: string }) {
   );
 }
 
+export function ChevronIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      className={cn("size-4 shrink-0", className)}
+    >
+      <path
+        d="m4 6 4 4 4-4"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="square"
+      />
+    </svg>
+  );
+}
+
 /* -------------------------------------------------------------------------
  * Buttons
  *
