@@ -357,7 +357,7 @@ export const professionalStanding = {
    * readable while the group is collapsed, which is its default state.
    * Never to be relabelled as certification.
    */
-  trainingNote: "Coursework and continuing education, not certifications.",
+  trainingNote: "Coursework and continuing education.",
 
   recognition: {
     title: "Professional recognition & service",
@@ -412,7 +412,7 @@ export const confidentiality = {
     "British Columbia PIPA",
     "Saskatchewan HIPA",
     "Manitoba PHIA",
-    "PIPEDA (where applicable)",
+    "PIPEDA",
   ],
   pillars: [
     {

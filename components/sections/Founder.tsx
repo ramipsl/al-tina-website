@@ -197,7 +197,7 @@ function ProfessionalStanding() {
 
       <div data-reveal="" style={delay(120)} className="mt-8">
         <Disclosure
-          title="Professional & privacy training"
+          title="Professional & privacy"
           note={professionalStanding.trainingNote}
         >
           <div className="grid gap-x-12 gap-y-6 sm:grid-cols-2">
