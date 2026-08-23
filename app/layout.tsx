@@ -42,6 +42,23 @@ export const metadata: Metadata = {
     "audit readiness pharmacy",
     "physician-led clinic consulting",
   ],
+  icons: {
+    icon: [
+      { url: "/icon.svg?v=al-tina-3", type: "image/svg+xml", sizes: "any" },
+      {
+        url: "/favicon.ico?v=al-tina-3",
+        type: "image/x-icon",
+        sizes: "16x16 32x32 48x48",
+      },
+    ],
+    apple: [
+      {
+        url: "/apple-icon.png?v=al-tina-3",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
