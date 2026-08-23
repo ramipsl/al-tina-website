@@ -43,7 +43,21 @@ export const metadata: Metadata = {
     "physician-led clinic consulting",
   ],
   icons: {
-    icon: [{ url: "/icon.svg?v=al-tina-4", type: "image/svg+xml", sizes: "any" }],
+    icon: [
+      {
+        url: "/favicon.ico?v=al-tina-5",
+        type: "image/x-icon",
+        sizes: "16x16 32x32 48x48",
+      },
+      { url: "/icon.svg?v=al-tina-5", type: "image/svg+xml", sizes: "any" },
+    ],
+    apple: [
+      {
+        url: "/apple-icon.png?v=al-tina-5",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
   },
   alternates: { canonical: "/" },
   openGraph: {
