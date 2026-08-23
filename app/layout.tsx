@@ -44,16 +44,16 @@ export const metadata: Metadata = {
   ],
   icons: {
     icon: [
-      { url: "/icon.svg?v=al-tina-3", type: "image/svg+xml", sizes: "any" },
+      { url: "/icon.svg?v=al-tina-4", type: "image/svg+xml", sizes: "any" },
       {
-        url: "/favicon.ico?v=al-tina-3",
+        url: "/favicon.ico?v=al-tina-4",
         type: "image/x-icon",
         sizes: "16x16 32x32 48x48",
       },
     ],
     apple: [
       {
-        url: "/apple-icon.png?v=al-tina-3",
+        url: "/apple-icon.png?v=al-tina-4",
         sizes: "180x180",
         type: "image/png",
       },
