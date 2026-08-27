@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Newsreader } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 
 import { business, founder, meta, siteUrl } from "@/data/site";
 import { Header } from "@/components/layout/Header";
@@ -152,6 +153,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <RevealObserver />
+        <Analytics />
       </body>
     </html>
   );
